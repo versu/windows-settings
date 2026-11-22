@@ -7,8 +7,11 @@ $ENV:Path+=";C:\Program Files\7-Zip"
 # pwsh.exe を直接呼び出す場合に必要(TODO: PowerShell Core に完全に移行したい)
 $ENV:Path+=";C:\Program Files\PowerShell\7\"
 
-# uv/uvx のパス。Serena の起動に必要
+# Claude Code（ネイティブインストーラ版）のパス
 $ENV:Path+=";$HOME\.local\bin"
+
+# ※starship は mise の shim 経由で起動するが、init が出力するスクリプトには本体のパスが埋め込まれるため、
+#   プロンプト描画のたびに shim を経由することはない
 Invoke-Expression (&starship init powershell)
 
 ### ghq-fzf ###
@@ -46,6 +49,7 @@ Set-PSReadLineKeyHandler -Chord 'Ctrl+d' -ScriptBlock { Invoke-FuzzySetLocation;
 # Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
 
 ### uutils ###
+# ※mise で入れた coreutils を使う。PowerShell の同名エイリアスより優先させるため、関数で上書きしている
 
 @"
   arch, base32, base64, basename, cat, cksum, comm, cp, cut, date, df, dircolors, dirname,
@@ -61,6 +65,6 @@ Where-Object { ! @('tee', 'sort', 'sleep').Contains($_) } |
 ForEach-Object {
     $cmd = $_
     if (Test-Path Alias:$cmd) { Remove-Item -Path Alias:$cmd }
-    $fn = '$input | uutils ' + $cmd + ' $args'
+    $fn = '$input | coreutils ' + $cmd + ' $args'
     Invoke-Expression "function global:$cmd { $fn }" 
 }

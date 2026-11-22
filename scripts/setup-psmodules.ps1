@@ -8,25 +8,12 @@ $commonScriptPath = "$($PSScriptRoot)/common.ps1"
 $loggerScriptPath = "$($PSScriptRoot)/utils/logger.ps1"
 . $loggerScriptPath
 
-$logPath = "$($env:LOG_DIR)\setup-scope.log"
+$logPath = "$($env:LOG_DIR)\setup-psmodules.log"
 
-try 
+try
 {
-  ### Install Scoop ###
-  Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-  irm get.scoop.sh | iex
-
-  ### Install Pacages ###
-  $pkgs=@(
-      "ghq"
-      "fzf"
-      "starship"
-      "sudo"
-      "uutils-coreutils"
-  )
-
-  scoop install $pkgs
-
+  # powershell_profile.ps1 で読み込む PowerShell モジュールをインストールする
+  # ※CLI ツール（ghq, fzf, starship など）は mise で管理している（config/mise/config.toml）
   Install-Module ZLocation -Scope CurrentUser -Force
   Install-Module PSFzf -Scope CurrentUser -Force
 }

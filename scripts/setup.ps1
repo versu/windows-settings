@@ -87,16 +87,16 @@ try {
     # 実行するスクリプトを順番に定義
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-winget.ps1" -RequireAdmin $false
 
-    Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-scope.ps1" -RequireAdmin $false
+    Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-sudo.ps1" -RequireAdmin $true
+    Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-psmodules.ps1" -RequireAdmin $false
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-psprofile.ps1" -RequireAdmin $true
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-links.ps1" -RequireAdmin $true
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-font.ps1" -RequireAdmin $true
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-editor-font.ps1" -RequireAdmin $true
 
-    Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-volta.ps1" -RequireAdmin $false
+    # ※setup-claude-code.ps1 は mise で入れた Node.js（npx）を使うため、setup-mise.ps1 を先に実行する
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-mise.ps1" -RequireAdmin $true
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-claude-code.ps1" -RequireAdmin $true
-    Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-serena.ps1" -RequireAdmin $true
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\orca\setup-wsl-ssh.ps1" -RequireAdmin $true
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-docker.ps1" -RequireAdmin $false
 

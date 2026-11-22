@@ -5,3 +5,24 @@
 [tools]
 # GitHub CLI
 gh = "latest"
+
+# リポジトリ管理（ghq-fzf 連携は powershell_profile.ps1 を参照）
+ghq = "latest"
+fzf = "latest"
+
+# プロンプト
+starship = "latest"
+
+# grep 代替（Claude Code からも使う）
+ripgrep = "latest"
+
+# GNU coreutils の Rust 実装。powershell_profile.ps1 で ls や cat などを置き換えている
+coreutils = "latest"
+
+# Node.js
+# ※Claude Code の Notion MCP（npx mcp-remote）で使うため、setup-claude-code.ps1 より前に入れておくこと
+node = "lts"
+pnpm = "latest"
+
+# Python のパッケージ・プロジェクト管理
+uv = "latest"

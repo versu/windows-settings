@@ -47,7 +47,7 @@ try
   # ※同じ URL のリモート MCP は Claude Code に重複登録できないため、mcp-remote 経由の stdio サーバーとして登録する
   #   認証情報は MCP_REMOTE_CONFIG_DIR でワークスペースごとに保存先を分け、混ざらないようにしている
   #   トークンを含むため %USERPROFILE%\.mcp-auth はリポジトリ管理外とする
-  #   npx は Node.js(Volta) に依存するため、setup-volta.ps1 実行後であること
+  #   npx は mise で入れた Node.js に依存するため、setup-mise.ps1 実行後であること
   $notionMcpUrl = "https://mcp.notion.com/mcp"
   foreach ($workspace in @("private", "work")) {
     $serverName = "notion-$workspace"
