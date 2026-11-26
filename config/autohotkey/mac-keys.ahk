@@ -1,0 +1,33 @@
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+
+; ------------------------------------------------------------------------------------
+; Mac に合わせたキーバインド
+;   Ctrl + ← / →  → Home / End（行頭 / 行末）
+;   Ctrl + ↑ / ↓  → Ctrl + Home / End（文頭 / 文末）
+; Shift 付き（選択しながら移動）も同じように置き換える。
+;
+; 管理者権限のウィンドウでも動かすため、タスクスケジューラから最上位の特権で起動する
+; （scripts/setup-autohotkey.ps1 で登録）。
+; ------------------------------------------------------------------------------------
+
+; Home / End を送るとき、AutoHotkey は押されている Ctrl を一度離して押し直す。
+; 押し直した Ctrl と指を離す Ctrl の間に他のキーがないと「Ctrl の単独押し」に見え、
+; Clibor の Ctrl 2 回押し（履歴の表示）が反応してしまう。
+; 未割り当てのキー vkE8 を挟んで、単独押しと判定されないようにする。
+SendMasked(keys) {
+    Send keys
+    Send "{Blind}{vkE8}"
+}
+
+; Excel では Ctrl+矢印（データの端へ移動）を残す
+#HotIf !WinActive("ahk_exe EXCEL.EXE")
+^Left::SendMasked "{Home}"
+^Right::SendMasked "{End}"
+^Up::SendMasked "^{Home}"
+^Down::SendMasked "^{End}"
+^+Left::SendMasked "+{Home}"
+^+Right::SendMasked "+{End}"
+^+Up::SendMasked "^+{Home}"
+^+Down::SendMasked "^+{End}"
+#HotIf
