@@ -20,7 +20,6 @@ ripgrep = "latest"
 coreutils = "latest"
 
 # Node.js
-# ※Claude Code の Notion MCP（npx mcp-remote）で使うため、setup-claude-code.ps1 より前に入れておくこと
 node = "lts"
 pnpm = "latest"
 
