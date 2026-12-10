@@ -31,3 +31,14 @@ SendMasked(keys) {
 ^+Up::SendMasked "^+{Home}"
 ^+Down::SendMasked "^+{End}"
 #HotIf
+
+; ------------------------------------------------------------------------------------
+; Mac から Windows App で RDP 接続中は PrtScn が届かないため、
+; Karabiner が代わりに送る Ctrl + Shift + F12 を PrtScn に置き換えて Screenpresso を起動する。
+; RDP 接続中だけ置き換え、PC の前で使うときの Ctrl + Shift + F12 はそのまま残す。
+; ------------------------------------------------------------------------------------
+IsRemoteSession() => DllCall("GetSystemMetrics", "Int", 0x1000)  ; SM_REMOTESESSION
+
+#HotIf IsRemoteSession()
+^+F12::Send "{PrintScreen}"
+#HotIf

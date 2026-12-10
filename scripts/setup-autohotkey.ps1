@@ -60,7 +60,10 @@ try {
         -Principal $principal -Settings $settings -Force | Out-Null
     WriteInfoLog -logPath $logPath -message "タスクの登録が完了しました"
 
-    # 次回サインインを待たずにすぐ有効にする（#SingleInstance Force により起動中のものは置き換わる）
+    # 次回サインインを待たずにすぐ有効にする。
+    # AutoHotkey は常駐するためタスクは実行中のままで、MultipleInstances IgnoreNew により
+    # Start-ScheduledTask だけでは無視される。先に止めてから起動し直す。
+    Stop-ScheduledTask -TaskName $taskName
     Start-ScheduledTask -TaskName $taskName
     WriteInfoLog -logPath $logPath -message "AutoHotkey を起動しました"
 
