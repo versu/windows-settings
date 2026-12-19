@@ -106,6 +106,8 @@ try {
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-ueli.ps1" -RequireAdmin $false
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-windows.ps1" -RequireAdmin $false
     Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-rdcman.ps1" -RequireAdmin $false
+    # ※GitHub へのログインで入力を求めることがあるため、通常権限で実行する
+    Invoke-ScriptSequentially -ScriptPath "$($env:SCRIPT_FOLDER)\setup-skills.ps1" -RequireAdmin $false
 }
 catch {
     $errorMessage = "ファサード実行エラー: $($_.Exception.Message)"
