@@ -101,3 +101,10 @@ winget install -e --id StablyAI.Orca
 # ------------------------------------------------------------------------------------
 winget install -e --id SimplyCA.Typeless
 
+# ------------------------------------------------------------------------------------
+# Bitwarden CLI（bw）
+# secret-get スキル（versu/skills）の準備で、bws のアクセストークンを保管庫から取り出すのに使う
+# ※mise では、aqua 版は Windows 用のファイルを選べず、npm 版（npm:@bitwarden/cli）は公開元の信頼性の検査で止まるため、winget で入れる
+# ------------------------------------------------------------------------------------
+winget install -e --id Bitwarden.CLI
+

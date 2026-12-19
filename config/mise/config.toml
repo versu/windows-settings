@@ -25,3 +25,6 @@ pnpm = "latest"
 
 # Python のパッケージ・プロジェクト管理
 uv = "latest"
+
+# Bitwarden Secrets Manager の CLI（bws）。secret-get スキル（versu/skills）が認証情報の取り出しに使う
+bitwarden-secrets-manager = "latest"
