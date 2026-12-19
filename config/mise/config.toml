@@ -28,3 +28,6 @@ uv = "latest"
 
 # Bitwarden Secrets Manager の CLI（bws）。secret-get スキル（versu/skills）が認証情報の取り出しに使う
 bitwarden-secrets-manager = "latest"
+# Bitwarden パスワードマネージャーの CLI（bw）。secret-get スキルの準備で、bws のアクセストークンを保管庫から取り出すのに使う
+# ※aqua 版（bitwarden）は Windows 用のファイルを選べずに失敗するため、npm 版を使う
+"npm:@bitwarden/cli" = "latest"
