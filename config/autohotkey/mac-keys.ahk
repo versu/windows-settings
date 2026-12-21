@@ -42,3 +42,11 @@ IsRemoteSession() => DllCall("GetSystemMetrics", "Int", 0x1000)  ; SM_REMOTESESS
 #HotIf IsRemoteSession()
 ^+F12::Send "{PrintScreen}"
 #HotIf
+
+; ------------------------------------------------------------------------------------
+; 右 Ctrl を右 Alt に置き換える。Typeless の音声入力の起動キーを右 Alt にしているため、
+; TrackPoint Keyboard II を PC に直接つないだときも、Mac と同じ右 Ctrl で音声入力を始められる。
+; キーボードを区別しないので、どのキーボードの右 Ctrl も右 Alt になる（右 Ctrl は使わない前提）。
+; Windows App 経由のときは Mac 側の Karabiner が右 Alt に変換済みなので、この置き換えは関係しない。
+; ------------------------------------------------------------------------------------
+RCtrl::RAlt
